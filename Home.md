@@ -17,8 +17,8 @@ Notes:
 * Boundary CH: https://planet.osm.ch/switzerland-exact.poly 
 * osm-history-renderer (unmaintained): https://github.com/MaZderMind/osm-history-renderer
 
-Tool Chain:
-* Initialize: `src/ope -H switzerland.osh ...`
+Tool Chain (finally to be run with Switzerland, not Liechtenstein):
+* Initialize: `src/ope -H liechtentein.osh nodes=n%I.v.d.c.t.i.T.x.y ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M.`
 * Find initial minutely seq. no. nnn. manually with timestamp (or automagically using pyosmium) 
 * Repeat 
   * Download minutely change file using wget (or pyosmium getchange ...)
