@@ -23,8 +23,9 @@ Tool Chain (finally to be run with Switzerland, not Liechtenstein):
 * Repeat 
   * Download minutely change file using wget (or pyosmium getchange ...)
   * Create nnn.pgsql using `src/ope -H nnn.osc.gz nodes=n%I.v.d.c.t.i.T.x.y ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M.`
-  * `psql -U user -d osmhistorydb < nodes.pgsql` 
-  * `psql -U user -d osmhistorydb < ways.pgsql`
-  * `psql -U user -d osmhistorydb < relations.pgsql`
-  * `osm_pg_db_clipper.py osmhistorydb -boundary switzerland-exact.poly` 
+  * `psql -U user -d osmhistorydb -f users.pgsql` 
+  * `psql -U user -d osmhistorydb -f nodes.pgsql` 
+  * `psql -U user -d osmhistorydb -f ways.pgsql`
+  * `psql -U user -d osmhistorydb -f relations.pgsql`
+  * `osm_pg_db_clipper.py osmhistorydb -boundary liechtentein-exact.poly` 
 * tbc.
