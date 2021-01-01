@@ -1,6 +1,6 @@
 The osmhistorydb-ch Wiki
 
-This is the repository of the osmhistorydb-ch which aims at delivering a PostgreSQL database of OSM data in slightly enhanced OSM API schema which includes the whole history of all OSM elements.
+This is the repository of the osmhistorydb-ch which aims at delivering a PostgreSQL database of OSM data in slightly enhanced OSM API schema which includes the whole history of all OSM elements of Switzerland.
 
 The main use case is that this database serves another webapp, called "Project of the Month", which counts changes to certain objects within the timeframe of related actions. Other uses cases are to experiment as database backbone to
 * 'History renderers'
