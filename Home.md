@@ -1,9 +1,9 @@
 The osmhistorydb-ch Wiki
 
-This is the repository of the osmhistorydb-ch which aims at delivering a PostgreSQL database of OSM data in slightly enhanced OSM API schema which includes the whole history of all OSM elements of Switzerland.
+This is the repository of the osmhistorydb-ch which aims at delivering a database of all OSM elements of Switzerland including all versions (history) of the elements. It's implemented using a PostgreSQL database of OSM data in slightly enhanced OSM API schema (Nodes, Ways, Relations plus Users) and it's updated periodically (e.g. hourly).
 
-The main use case is that this database serves another webapp, called "Project of the Month", which counts changes to certain objects within the timeframe of related actions. Other uses cases are to experiment as database backbone to
-* 'History renderers'
+The main use case of osmhistorydb-ch is another project, called "Project of the Month", which visualised statistics of selected objects within the timeframe of related actions. Other uses cases are to experiment as database backbone to
+* 'History renderers' (like [osm-history-renderer](https://github.com/MaZderMind/osm-history-renderer) (currently unmaintained)
 * 'Permanent ID' services
 * Data analysis e.g. of data quality
 
@@ -17,7 +17,6 @@ Frage: Was soll mit Ways und Relations passieren, deren Nodes, bzw. Members nur 
 Notes: 
 * History Files: https://download.geofabrik.de/europe/switzerland.html 
 * Boundary CH: https://planet.osm.ch/switzerland-exact.poly 
-* osm-history-renderer (unmaintained): https://github.com/MaZderMind/osm-history-renderer
 
 Tool Chain (finally to be run with Switzerland, not Liechtenstein):
 * Initialize: `src/ope -H liechtentein.osh nodes=n%I.v.d.c.t.i.T.x.y ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M.`
