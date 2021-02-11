@@ -8,7 +8,7 @@ The main use case of osmhistorydb-ch is another project, called "Project of the 
 * Data analysis e.g. of data quality
 
 General:
-* Debian
+* Ubuntu
 * CLI tool "OSM-PostgreSQL-Experiments" (ope): https://github.com/osmcode/osm-postgresql-experiments , z.B. `src/ope -H 000.osc.gz obj=o%o.I.v.d.c.t.i.T.x.y.N.M.`
 * CLI tool "osm_pg_db_clipper" (Python, License GPL3): remove 1. nodes outside (CH) boundary (... `NOT st_contains(ch.geom, nodes.geom)`), 2. remove ways by missing node_id, 3. remove rels by missing nwr members.
 
@@ -19,14 +19,14 @@ Notes:
 * Boundary CH: https://planet.osm.ch/switzerland-exact.poly 
 
 Tool Chain (finally to be run with Switzerland, not Liechtenstein):
-* Initialize: `src/ope -H liechtentein.osh nodes=n%I.v.d.c.t.i.T.x.y ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M.`
+* Initialize: `src/ope -H liechtentein.osh nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.`
 * Find initial minutely seq. no. nnn. manually with timestamp (or automagically using pyosmium) 
 * Repeat 
   * Download minutely change file using wget (or pyosmium getchange ...)
-  * Create nnn.pgsql using `src/ope -H nnn.osc.gz nodes=n%I.v.d.c.t.i.T.x.y ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M.`
-  * `psql -U user -d osmhistorydb -f users.pgsql` 
-  * `psql -U user -d osmhistorydb -f nodes.pgsql` 
-  * `psql -U user -d osmhistorydb -f ways.pgsql`
-  * `psql -U user -d osmhistorydb -f relations.pgsql`
-  * `osm_pg_db_clipper.py osmhistorydb -boundary liechtentein-exact.poly` 
+  * Create nnn.pgsql using `src/ope -H nnn.osc.gz nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.`
+  * `psql -U user -d osmhistorydb -f users.sql` 
+  * `psql -U user -d osmhistorydb -f nodes.sql` 
+  * `psql -U user -d osmhistorydb -f ways.sql`
+  * `psql -U user -d osmhistorydb -f relations.sql`
+  * `osm_pg_db_clipper.py osmhistorydb --boundary liechtentein-exact.poly` 
 * tbc.
