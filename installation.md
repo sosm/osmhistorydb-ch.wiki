@@ -16,20 +16,26 @@ Zusätzlich installieren/ einrichten:
 - ChangesetMD
     - git clone https://github.com/mvexel/ChangesetMD.git
     - install requirements
-    - python changesetmd.py -d osmhistorydb -c -f /tmp/changeset-latest.osm -g
-    - update osm_changeset_state set last_sequence = 4318736;
+    - download Changesets (https://planet.openstreetmap.org/)
+    - python changesetmd.py -d osmhistorydb -c -f [path]/changeset-latest.osm -g
+    - update sequence number in db (https://github.com/ToeBee/ChangesetMD#replication)
+    - start cronjob
 - Clipper
-    - git clone https://github.com/osmcode/osm-postgresql-experiments.git
-    - build with cmake
+    - git clone https://github.com/sosm/osmhistorydb-ch.git
+    - git clone https://github.com/samadelli/osm-postgresql-experiments.git
+        - build with cmake
     - osh file from https://download.geofabrik.de/europe/switzerland.html
-    - src/ope -H liechtentein.osh.pbf nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.
+    - [path]/src/ope -H switzerland-internal.osh.pbf nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.
         - psql -U user -d osmhistorydb -f users.sql
         - psql -U user -d osmhistorydb -f relations.sql
         - psql -U user -d osmhistorydb -f ways.sql
         - psql -U user -d osmhistorydb -f nodes.sql
+    - Adding indexes to tables
+        - psql -U user -d osmhistorydb -f indexes.sql
+    - pip install osmium / sudo apt install pyosmium
+    - adjust paths in insert.sh
+    - start cronjob
 - Cronjob
-    - jede Stunde/ Minute
-        - ChangesetMD
-            - *\5 * * * * * python3 [path]/changesetmd.py -d osmhistorydb -r
-        - clipper
-            -tbd.
+    - every hour/ minute
+        - */10 * * * * python3 [path]/changesetmd.py -d osmhistorydb -r
+        - */10 * * * * sh [path]/insert.sh
