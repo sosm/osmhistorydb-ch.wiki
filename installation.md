@@ -37,5 +37,5 @@ Zusätzlich installieren/ einrichten:
     - start cronjob
 - Cronjob
     - every hour/ minute
-        - */10 * * * * python3 [path]/changesetmd.py -d osmhistorydb -r
+        - */10 * * * * python3 [path]/changesetmd.py -d osmhistorydb -r -g
         - */10 * * * * sh [path]/insert.sh
