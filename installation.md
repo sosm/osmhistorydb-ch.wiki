@@ -19,10 +19,9 @@ Zusätzlich installieren/ einrichten:
     - download Changesets (https://planet.openstreetmap.org/)
     - python changesetmd.py -d osmhistorydb -c -f [path]/changeset-latest.osm -g
     - update sequence number in db (https://github.com/ToeBee/ChangesetMD#replication)
-    - start cronjob
 - Clipper
     - git clone https://github.com/sosm/osmhistorydb-ch.git
-    - git clone https://github.com/samadelli/osm-postgresql-experiments.git
+    - git clone https://github.com/osmcode/osm-postgresql-experiments.git
         - build with cmake
     - osh file from https://download.geofabrik.de/europe/switzerland.html
     - [path]/src/ope -H switzerland-internal.osh.pbf nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.
@@ -33,9 +32,9 @@ Zusätzlich installieren/ einrichten:
     - Adding indexes to tables
         - psql -U user -d osmhistorydb -f indexes.sql
     - pip install osmium / sudo apt install pyosmium
-    - adjust paths in insert.sh
+    - pyosmium-get-changes -O [osh-file] -f sequence.state
+    - adjust paths in insert_expanded.sh
     - start cronjob
 - Cronjob
     - every hour/ minute
-        - */10 * * * * python3 [path]/changesetmd.py -d osmhistorydb -r -g
-        - */10 * * * * sh [path]/insert.sh
+        - */10 * * * * sh [path]/insert_expanded.sh
