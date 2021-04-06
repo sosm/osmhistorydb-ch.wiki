@@ -23,7 +23,7 @@ Tool Chain (finally to be run with Switzerland, not Liechtenstein):
 * Find initial minutely seq. no. nnn. manually with timestamp (or automagically using pyosmium) 
 * Repeat 
   * Download minutely change file using wget (or pyosmium getchange ...)
-  * Create nnn.pgsql using `src/ope -H nnn.osc.gz nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.`
+  * Create nnn.pgsql using `src/ope -H nnn.osc.gz nodes=n%I.v.d.c.t.i.T.Gp ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.`
   * `psql -U user -d osmhistorydb -f users.sql` 
   * `psql -U user -d osmhistorydb -f nodes.sql` 
   * `psql -U user -d osmhistorydb -f ways.sql`
