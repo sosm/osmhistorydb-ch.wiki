@@ -37,4 +37,4 @@ Zusätzlich installieren/ einrichten:
     - start cronjob
 - Cronjob
     - every hour/ minute
-        - */10 * * * * sh [path]/insert_expanded.sh
+        - */10 * * * * bash [path]/insert_expanded.sh
