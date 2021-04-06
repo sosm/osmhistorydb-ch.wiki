@@ -24,7 +24,7 @@ Zusätzlich installieren/ einrichten:
     - git clone https://github.com/osmcode/osm-postgresql-experiments.git
         - build with cmake
     - osh file from https://download.geofabrik.de/europe/switzerland.html
-    - [path]/src/ope -H switzerland-internal.osh.pbf nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.
+    - [path]/src/ope -H switzerland-internal.osh.pbf nodes=n%I.v.d.c.t.i.T.Gp ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.
         - psql -U user -d osmhistorydb -f users.sql
         - psql -U user -d osmhistorydb -f relations.sql
         - psql -U user -d osmhistorydb -f ways.sql
