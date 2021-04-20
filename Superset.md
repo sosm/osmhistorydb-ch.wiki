@@ -3,7 +3,7 @@ Older Version may not Support virtual Datasets.
 If your Version doesn't, you will have to create a View in the Database and add it to Superset as a Dataset. You need this, because Superset can't Query the Tables with Database specific functions outside of the SQL Lab.
 
 ## Dataset
-To create a Dataset, you just need your Query, which selects the Data you, that it can be accessed without postgresql specific functions. If you
+To create a Dataset, you just need your Query, which selects the Data you need for your Charts, which can't be accessed with standard sql functions, and saves it into Columns. If you
 execute the Query in the SQL Lab, it will show a Button 'Explore', with which a virtual Dataset can be created. After that, you can use it to create Charts.
 
 ### Example Dataset
