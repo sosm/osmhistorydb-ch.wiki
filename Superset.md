@@ -8,16 +8,18 @@ execute the Query in the SQL Lab, it will show a Button 'Explore', with which a 
 
 ### Example Dataset
 ```
-select nwr.id, nwr.version, nwr.deleted, nwr.changeset_id, nwr.created, nwr.uid, users.username, (nwr.tags ->> 'addr:housenumber') as housenumber, (nwr.tags ->> 'addr:housename') as housename, (nwr.tags ->> 'addr:street') as street, (nwr.tags ->> 'addr:place') as place, nwr.tags, nwr.typ, nwr.lat, nwr.lon from (
-	select nodes.id, nodes.version, nodes.deleted, nodes.changeset_id, nodes.created, nodes.uid, nodes.tags, 'node' as typ, nodes.lat, nodes.lon from nodes
-	union
-	select ways.id, ways.version, ways.deleted, ways.changeset_id, ways.created, ways.uid, ways.tags, 'way' as typ, Null::real as lat, Null::real as lon from ways
-	union
-	select relations.id, relations.version, relations.deleted, relations.changeset_id, relations.created, relations.uid, relations.tags, 'relation' as typ, Null::real as lat, Null::real as lon from relations
+select nwr.id, nwr.version, nwr.deleted, nwr.changeset_id, nwr.created, nwr.uid, users.username, (nwr.tags ->> 'emergency') as emergency, nwr.tags, nwr.type, nwr.lat::decimal(10,7), nwr.lon::decimal(10,7),row_number() over(order by created) as count from (
+    select id, version, deleted, changeset_id, created, uid, tags, 'n' as type, lat, lon 
+  from nodes
+    union all
+  select id, version, deleted, changeset_id, created, uid, tags, 'w' as type, st_x(node.geom) as lat, st_y(node.geom) as lon 
+  from ways, lateral (select geom from nodes where id=(ways.nodes[(array_length(ways.nodes,1)+1)/2]) limit 1) as node
+    union all
+  select id, version, deleted, changeset_id, created, uid, tags, 'r' as type, st_x(node.geom) as lat, st_y(node.geom) as lon 
+  from relations, lateral (select geom from nodes where id=jsonb_path_query_first(members, '$ ? (@.type=="n") .ref')::bigint) as node
 ) as nwr
-left join users
-on nwr.uid = users.uid
-where created >= '2021-01-14'::date and created <= '2021-02-14'::date;
+left join users on nwr.uid = users.uid
+where (nwr.tags ->> 'emergency') = 'defibrillator'
 ```
 
 ## View
@@ -27,16 +29,18 @@ If you have to create a View, you can also do that from the SQL Lab, and than im
 ```
 begin;
 create view test_view as
-select nwr.id, nwr.version, nwr.deleted, nwr.changeset_id, nwr.created, nwr.uid, users.username, (nwr.tags ->> 'addr:housenumber') as housenumber, (nwr.tags ->> 'addr:housename') as housename, (nwr.tags ->> 'addr:street') as street, (nwr.tags ->> 'addr:place') as place, nwr.tags, nwr.typ, nwr.lat, nwr.lon from (
-	select nodes.id, nodes.version, nodes.deleted, nodes.changeset_id, nodes.created, nodes.uid, nodes.tags, 'node' as typ, nodes.lat, nodes.lon from nodes
-	union
-	select ways.id, ways.version, ways.deleted, ways.changeset_id, ways.created, ways.uid, ways.tags, 'way' as typ, Null::real as lat, Null::real as lon from ways
-	union
-	select relations.id, relations.version, relations.deleted, relations.changeset_id, relations.created, relations.uid, relations.tags, 'relation' as typ, Null::real as lat, Null::real as lon from relations
+select nwr.id, nwr.version, nwr.deleted, nwr.changeset_id, nwr.created, nwr.uid, users.username, (nwr.tags ->> 'emergency') as emergency, nwr.tags, nwr.type, nwr.lat::decimal(10,7), nwr.lon::decimal(10,7),row_number() over(order by created) as count from (
+    select id, version, deleted, changeset_id, created, uid, tags, 'n' as type, lat, lon 
+  from nodes
+    union all
+  select id, version, deleted, changeset_id, created, uid, tags, 'w' as type, st_x(node.geom) as lat, st_y(node.geom) as lon 
+  from ways, lateral (select geom from nodes where id=(ways.nodes[(array_length(ways.nodes,1)+1)/2]) limit 1) as node
+    union all
+  select id, version, deleted, changeset_id, created, uid, tags, 'r' as type, st_x(node.geom) as lat, st_y(node.geom) as lon 
+  from relations, lateral (select geom from nodes where id=jsonb_path_query_first(members, '$ ? (@.type=="n") .ref')::bigint) as node
 ) as nwr
-left join users
-on nwr.uid = users.uid
-where created >= '2021-01-14'::date and created <= '2021-02-14'::date;
+left join users on nwr.uid = users.uid
+where (nwr.tags ->> 'emergency') = 'defibrillator'
 commit;
 ```
 
