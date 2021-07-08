@@ -1,6 +1,6 @@
 To create a Superset Dashboard, based on osmhistorydb, you first need to find out your Superset Version.
 Older Version may not Support virtual Datasets.
-If your Version doesn't, you will have to create a View in the Database and add it to Superset as a Dataset. You need this, because Superset can't Query the Tables with Database specific functions outside of the SQL Lab.
+If your Version doesn't, you will have to create a View in the Database and add it to Superset as a Dataset. You need this, because Superset can't Query the Tables with Database specific functions outside of the SQL Lab. To improve Performance, it is also Possible to create a [Materialized View](https://www.postgresql.org/docs/9.3/rules-materializedviews.html). This Way, the Data doesn't have to be calculated each time. The Downside is, that the Table must be manually refreshed. To create a Materialized View, just replace `View` with `Materialized View`.
 
 ## Dataset
 To create a Dataset, you just need your Query, which selects the Data you need for your Charts, which can't be accessed with standard sql functions, and saves it into Columns. If you
