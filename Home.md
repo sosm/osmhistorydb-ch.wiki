@@ -28,5 +28,5 @@ Tool Chain (finally to be run with Switzerland, not Liechtenstein):
   * `psql -U user -d osmhistorydb -f nodes.sql` 
   * `psql -U user -d osmhistorydb -f ways.sql`
   * `psql -U user -d osmhistorydb -f relations.sql`
-  * `osm_pg_db_clipper.py osmhistorydb --boundary liechtentein-exact.poly` 
+  * `osm_pg_db_clipper.py osmhistorydb --boundary liechtenstein-exact.poly` 
 * tbc.
