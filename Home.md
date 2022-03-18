@@ -12,13 +12,15 @@ General:
 * CLI tool "OSM-PostgreSQL-Experiments" (ope): https://github.com/osmcode/osm-postgresql-experiments , z.B. `src/ope -H 000.osc.gz obj=o%o.I.v.d.c.t.i.T.x.y.N.M.`
 * CLI tool "osm_pg_db_clipper" (Python, License GPL3): remove 1. nodes outside (CH) boundary (... `NOT st_contains(ch.geom, nodes.geom)`), 2. remove ways by missing node_id, 3. remove rels by missing nwr members.
 
-Frage: Was soll mit Ways und Relations passieren, deren Nodes, bzw. Members nur teilweise fehlen (also von der CH-Grenze "angeschnitten" sind)? 1. CH-Grenze puffern und dann Elemente ganz weglassen; 2. An der CH-Grenze abschneiden; 3. Referenzen auf nicht vorhandene Objekte lassen, also Way hat immer noch eine Liste auf alle Nodes, aber nicht alle Nodes sind in der DB (das ist vor allem relevant für Relations).
+Fragen: 
+* Was soll mit Ways und Relations passieren, deren Nodes, bzw. Members nur teilweise fehlen (also von der CH-Grenze "angeschnitten" sind)? 1. CH-Grenze puffern und dann Elemente ganz weglassen; 2. An der CH-Grenze abschneiden; 3. Referenzen auf nicht vorhandene Objekte lassen, also Way hat immer noch eine Liste auf alle Nodes, aber nicht alle Nodes sind in der DB (das ist vor allem relevant für Relations).
 
-Notes: 
-* History Files: https://download.geofabrik.de/europe/switzerland.html 
-* Boundary CH: https://planet.osm.ch/switzerland-exact.poly 
+Nützliche Infos.: 
+* OSM History Files: https://download.geofabrik.de/europe/switzerland.html 
+* Boundary of Switzerland (exact, without buffer) in .poly format: https://planet.osm.ch/switzerland-exact.poly 
+* (Calculate/map replicate sequences of diff files from timestamp: https://replicate-sequences.osm.mazdermind.de )
 
-Tool Chain (finally to be run with Switzerland, not Liechtenstein):
+Tool Chain (run it finally with Switzerland, not Liechtenstein):
 * Initialize: `src/ope -H liechtentein.osh nodes=n%I.v.d.c.t.i.T.x.y. ways=w%I.v.d.c.t.i.T.N. relations=r%I.v.d.c.t.i.T.M. users=u%i.u.`
 * Find initial minutely seq. no. nnn. manually with timestamp (or automagically using pyosmium) 
 * Repeat 
