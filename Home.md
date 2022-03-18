@@ -6,7 +6,7 @@ The main use case of osmhistorydb-ch is another project, called "Project of the 
 * Monitoring similar to OSMCha
 * 'History renderers' (like [osm-history-renderer](https://github.com/MaZderMind/osm-history-renderer) (currently unmaintained)
 * 'Permanent ID' services
-* Data analysis e.g. of data quality or statistics, like 
+* Data analysis e.g. of data quality or statistics, like [PotM CH](https://wiki.openstreetmap.org/wiki/DE:Project_of_the_month_Switzerland).
 
 General:
 * Ubuntu
